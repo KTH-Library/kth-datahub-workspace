@@ -10,7 +10,7 @@ summary: >
   Transcription service provided by SUNET for organisations in the
   Swedish research and education sector. Supports transcription of audio
   and video files, subtitle generation and API-based integrations.
-link: https://wiki.sunet.se/display/scribe
+link: https://scribe.sunet.se/
 rating:
   legal:
     status: unknown
