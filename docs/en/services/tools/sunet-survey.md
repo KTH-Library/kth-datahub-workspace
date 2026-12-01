@@ -10,7 +10,7 @@ summary: >
   Cloud-based survey and evaluation platform that enables organisations
   to create surveys, course evaluations and other types of data
   collection, including reporting and export of results.
-link: https://sunet.se/tjanster/enkatverktyg/
+link: https://www.sunet.se/services/samarbete/enkatverktyg
 link_requires_login: false
 rating:
   legal:
