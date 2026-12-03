@@ -61,7 +61,9 @@ You **do not** need to register them in the `nav` dict in `mkdocs.yml`.
 ```yaml
 ---
 name: Zenodo
-# group - free-text, but try to follow pre-existing spelling etc.
+# group - (string) free-text, but try to follow pre-existing spelling etc.
+# group does *not* allow lists
+# I suggest using it as a sort of glorified tag. Consider deprecating it?
 group: Research Data Storage
 # provider - free-text, but try to follow pre-existing spelling etc.
 provider: CERN

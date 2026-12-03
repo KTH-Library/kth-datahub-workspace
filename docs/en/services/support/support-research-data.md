@@ -1,7 +1,7 @@
 ---
 name: Research Data Advisory Services
 icon: material/account-group-outline
-provider: KTH Library & IT
+provider: KTH
 type: support
 group: RDM
 summary: Tailored one-on-one advisory on Data Management Plans (DMPs), secure storage options, compliance, and archiving.

@@ -4,7 +4,7 @@ icon: material/layers-search
 # https://atlasti.com/legal/imprint
 # ATLAS.ti Scientific Software Development GmbH
 # acquired by Lumivero in 2024
-provider: ATLAS.ti GmbH (Lumivero)
+provider: Lumivero
 group: Cloud services and compute
 type: service
 data: Qualitative data

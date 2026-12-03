@@ -1,8 +1,8 @@
 ---
 name: Zenodo
 icon: material/database-arrow-up
-provider: CERN / EU
-group: FAIR
+provider: CERN
+group: RDM
 type: service
 data: Open data
 location: EU
@@ -11,6 +11,7 @@ summary: >
    research output with a DOI.
 link: https://zenodo.org
 link_requires_login: false
+tags: [ archive, FAIR ]
 rating:
   legal:    yellow
   # ännu ej bedömt

@@ -2,7 +2,7 @@
 name: DMPonline
 # jag tycker den liknar DCC's logga
 icon: material/layers-triple
-provider: KTH Library & IT
+provider: KTH
 group: RDM
 type: service
 # I'm very uncertain about what data: should say in this case

@@ -331,19 +331,27 @@
 }
 
 /* One hue per tag family; the suffix matches TAG_GROUPS in services.py. */
-.svc-tag--provider { background: #1b5e9a1a; border-color: #1b5e9a66; color: #14507f; }
 .svc-tag--group    { background: #0b7a5c1a; border-color: #0b7a5c66; color: #07604a; }
 .svc-tag--type     { background: #7b3fa01a; border-color: #7b3fa066; color: #67338a; }
 .svc-tag--data     { background: #a8570a1a; border-color: #a8570a66; color: #8a4708; }
+/* light gray on dark gray - very dull colour scheme for "location" */
+/* note: as far as I can tell "location" is not used anywhere */
 .svc-tag--location { background: #4a4a4a1a; border-color: #4a4a4a66; color: #3d3d3d; }
+/* I experimented a little and found that it is very hard to manually find colours
+that work for both themes. Now that we have stopped showing the "provider" parameter
+as a tag (it's already shown in its own place on the card), why not re-use its colour
+for the tags. */
+.svc-tag--tags     { background: #1b5e9a1a; border-color: #1b5e9a66; color: #14507f; } */
 
 /* Dark mode: the light-mode hues fall below 4.5:1 on the slate background, so
    each family gets a lighter variant instead. */
-[data-md-color-scheme="slate"] .svc-tag--provider { color: #9ecbf0; }
 [data-md-color-scheme="slate"] .svc-tag--group    { color: #86d8be; }
 [data-md-color-scheme="slate"] .svc-tag--type     { color: #cfb0ea; }
 [data-md-color-scheme="slate"] .svc-tag--data     { color: #ecc188; }
 [data-md-color-scheme="slate"] .svc-tag--location { color: #cfcfcf; }
+/* https://webaim.org/resources/contrastchecker can be used to check contrast ratio manually */
+/* It indeed shows that ratio between dark mode color and color (for svc-tag--* above) is 4.5 */
+[data-md-color-scheme="slate"] .svc-tag--tags     { color: #9ecbf0; }
 
 /* Missing information is shown, never hidden — see MISSING in services.py. */
 .svc-missing {

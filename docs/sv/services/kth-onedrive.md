@@ -1,7 +1,7 @@
 ---
 name: KTH OneDrive
 icon: material/microsoft-onedrive
-provider: KTH IT
+provider: KTH
 group: RDM
 type: Storage
 data: Work material

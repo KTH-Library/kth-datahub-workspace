@@ -1,13 +1,11 @@
 ---
 name: KTH Data Repository
 icon: material/archive-lock
-provider: KTH Library & IT
+provider: KTH
 group: RDM
 type: service
 data: Research data
-tags:
-  - FAIR
-  - archive
+tags: [ FAIR, archive ]
 location: Sweden
 summary: >
    KTH's official institutional archive for research data, software, and related outputs.
@@ -34,7 +32,7 @@ rating:
     note: Included as part of centrally funded services.
   support:
     status: green
-    note: Supported by the Research Data (KTH Library).
+    note: Supported by Research Data (KTH Library).
 ---
 
 ## Access
@@ -62,7 +60,8 @@ This is an *archive* for KTH's research data, software or any other digitally st
 research outputs.
 
 It *is* suitable for storing or archiving research data containing personal
-or otherwise sensitive information, as well as for publicly shareable research data.
+or otherwise sensitive information, as well as for publicly shareable research data. But please note that the service is not suitable for data with strict
+confidentiality due to absolute secrecy classification.
 
 The service runs InvenioRDM on KTH infrastructure and is developed
 and maintained by KTH Research Data and KTH IT staff.

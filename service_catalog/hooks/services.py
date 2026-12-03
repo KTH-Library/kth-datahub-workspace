@@ -29,13 +29,14 @@ MARKER = "<!-- SERVICES_ARCHIVE -->"
 SERVICES_DIRNAME = ""
 MISSING = "Missing data"
 
-# Which front matter keys become tags, and the colour class they get.
+# Define which front matter keys become tags
+# No colour class is applied unless you also add your tag group to 
 TAG_GROUPS = (
-    ("provider", "provider"),
-    ("group", "group"),
-    ("type", "type"),
-    ("data", "data"),
+    ("group",    "group"),
+    ("type",     "type"),
+    ("data",     "data"),
     ("location", "location"),
+    ("tags",     "tags"),
 )
 
 REQUIRED = ("name", "provider", "group", "summary")
@@ -58,53 +59,53 @@ RATING_COLORS = {
 
 # Aliases to allow Swedish keys in markdown front matter
 RATING_KEY_ALIASES = {
-    "juridik": "legal",
-    "kostnad": "cost",
+    "juridik":  "legal",
+    "kostnad":  "cost",
     "sakerhet": "security",
     "säkerhet": "security",
 }
 
 RATING_LABELS = {
     "sv": {
-        "legal": "Juridik & GDPR",
-        "ip": "Immateriella rättigheter (IP)",
-        "cost": "Kostnadsmodell",
-        "security": "Informationssäkerhet",
-        "support": "Support & Tillgänglighet",
-        "green": "Inga kända väsentliga risker",
-        "yellow": "Risker eller villkor identifierade",
-        "red": "Betydande risker identifierade",
-        "grey": "Under utredning / partiell bedömning",
-        "missing": "Bedömning saknas",
+        "legal":         "Juridik & GDPR",
+        "ip":            "Immateriella rättigheter (IP)",
+        "cost":          "Kostnadsmodell",
+        "security":      "Informationssäkerhet",
+        "support":       "Support & tillgänglighet",
+        "green":         "Inga kända väsentliga risker",
+        "yellow":        "Risker eller villkor identifierade",
+        "red":           "Betydande risker identifierade",
+        "grey":          "Under utredning / partiell bedömning",
+        "missing":       "Bedömning saknas",
         "traffic_light": "Övergripande riskbild",
     },
     "en": {
-        "legal": "Legal & GDPR",
-        "ip": "Intellectual Property (IP)",
-        "cost": "Cost Model",
-        "security": "Information Security",
-        "support": "Support & Availability",
-        "green": "No significant known risks",
-        "yellow": "Risks or conditions identified",
-        "red": "Significant risks identified",
-        "grey": "Under review / partial assessment",
-        "missing": "Assessment unavailable",
-        "traffic_light": "Overall Risk Profile",
+        "legal":         "Legal & GDPR",
+        "ip":            "Intellectual property (IP)",
+        "cost":          "Cost model",
+        "security":      "Information security",
+        "support":       "Support & availability",
+        "green":         "No significant known risks",
+        "yellow":        "Risks or conditions identified",
+        "red":           "Significant risks identified",
+        "grey":          "Under review / partial assessment",
+        "missing":       "Assessment unavailable",
+        "traffic_light": "Overall risk profile",
     },
 }
 # Icons for modal collapsible sections
 SECTION_ICONS = {
     # Svenska
-    "åtkomst": "material/key",
-    "om tjänsten": "material/book-open-page-variant",
-    "guider": "material/compass-outline",
-    "support": "material/help-circle-outline",
+    "åtkomst":           "material/key",
+    "om tjänsten":       "material/book-open-page-variant",
+    "guider":            "material/compass-outline",
+    "support":           "material/help-circle-outline",
     # Engelska
-    "access": "material/key",
+    "access":            "material/key",
     "about the service": "material/book-open-page-variant",
-    "about": "material/book-open-page-variant",
-    "guides": "material/compass-outline",
-    "support": "material/help-circle-outline",
+    "about":             "material/book-open-page-variant",
+    "guides":            "material/compass-outline",
+    "support":           "material/help-circle-outline",
 }
 DEFAULT_SECTION_ICON = "material/text-box-outline"
 
@@ -118,7 +119,7 @@ def _section_icon(title: str) -> str:
 
 def normalize_ratings(raw_ratings: dict) -> dict[str, dict[str, str]]:
     """Normalize rating keys, color values, and optional explanatory notes.
-    
+
     Supports both compact format:
         legal: green
     and detailed format with note:
@@ -297,8 +298,8 @@ def _parse_service(path: str, docs_dir: str) -> dict | None:
         "link": meta.get("link") or meta.get("url") or "",
         "button_text": str(meta.get("button_text") or meta.get("button_label") or "").strip(),
         "link_login": bool(meta.get("link_requires_login")),
-        "ratings": norm_ratings,           
-        "overall_rating": overall_rating,   
+        "ratings": norm_ratings,
+        "overall_rating": overall_rating,
         "page": url,
         "tags": tags,
         "sections": sections,
@@ -307,7 +308,7 @@ def _parse_service(path: str, docs_dir: str) -> dict | None:
         "source": rel,
     }
 
-    
+
     # Extrahera uppdateringsdatum (frontmatter 'last_updated', 'updated', 'date' eller filens mtime)
     raw_date = meta.get("last_updated") or meta.get("updated") or meta.get("date")
     parsed_date = None
@@ -355,7 +356,7 @@ def _scan_dir(target_dir: str, docs_dir: str) -> dict[str, dict]:
 def _collect(page, config) -> list[dict]:
     docs_dir = config["docs_dir"]
     page_dir = os.path.dirname(os.path.join(docs_dir, page.file.src_path))
-    
+
     # Identifiera nuvarande språk ("sv" eller "en")
     is_sv = "/sv/" in page.file.src_path or page.file.src_path.startswith("sv/")
     current_lang = "sv" if is_sv else "en"
@@ -444,7 +445,7 @@ def _value_html(value: str) -> str:
 
 def _card_html(service: dict, lang: str = "sv") -> str:
     tags = "".join(_tag_html(t) for t in service["tags"])
-    
+
     traffic_html = ""
     color = service.get("overall_rating")
     if color:
@@ -484,42 +485,42 @@ def _card_html(service: dict, lang: str = "sv") -> str:
 
 LABELS = {
     "sv": {
-        "login": " (kräver inloggning)",
-        "to_service": "Öppna tjänsten",
-        "more_info": "Mer information",
-        "to_resource": "Öppna extern resurs",
+        "login":           " (kräver inloggning)",
+        "to_service":      "Öppna tjänsten",
+        "more_info":       "Mer information",
+        "to_resource":     "Öppna extern resurs",
         "contact_support": "Kontakta stödet",
-        "close": "Stäng",
-        "empty": "Inga tjänster är inlagda ännu. Lägg en markdownfil i mappen "
-                 "<code>services/</code> så visas den här.",
-        "search": "Sök tjänst, leverantör eller tagg…",
-        "search_label": "Sök",
-        "provider": "Alla leverantörer",
-        "group": "Alla funktionsgrupper",
-        "type": "Alla tjänstetyper",
-        "reset": "Rensa",
-        "noresults": "Inga tjänster matchar filtret.",
-        "of": "av",
-        "items": "tjänster",
+        "close":           "Stäng",
+        "empty":           "Inga tjänster är inlagda ännu. Lägg en markdownfil i mappen "
+                           "<code>services/</code> så visas den här.",
+        "search":          "Sök tjänst, leverantör eller tagg…",
+        "search_label":    "Sök",
+        "provider":        "Alla leverantörer",
+        "group":           "Alla funktionsgrupper",
+        "type":            "Alla tjänstetyper",
+        "reset":           "Rensa",
+        "noresults":       "Inga tjänster matchar filtret.",
+        "of":              "av",
+        "items":           "tjänster",
     },
     "en": {
-        "login": " (sign-in required)",
-        "to_service": "Open service",
-        "more_info": "More information",
-        "to_resource": "Open external resource",
+        "login":           " (sign-in required)",
+        "to_service":      "Open service",
+        "more_info":       "More information",
+        "to_resource":     "Open external resource",
         "contact_support": "Contact support",
-        "close": "Close",
-        "empty": "No services are registered yet. Add a markdown file in the "
-                 "<code>services/</code> folder and it will appear here.",
-        "search": "Search service, provider or tag…",
-        "search_label": "Search",
-        "provider": "All providers",
-        "group": "All function groups",
-        "type": "All service types",
-        "reset": "Clear",
-        "noresults": "No services match the filter.",
-        "of": "of",
-        "items": "services",
+        "close":           "Close",
+        "empty":           "No services are registered yet. Add a markdown file in the "
+                           "<code>services/</code> folder and it will appear here.",
+        "search":          "Search service, provider or tag…",
+        "search_label":    "Search",
+        "provider":        "All providers",
+        "group":           "All function groups",
+        "type":            "All service types",
+        "reset":           "Clear",
+        "noresults":       "No services match the filter.",
+        "of":              "of",
+        "items":           "services",
     },
 }
 
@@ -553,7 +554,7 @@ def _modal_html(service: dict, t: dict, lang: str = "sv") -> str:
     target_url = service.get("link") or service.get("url")
     if target_url:
         card_type = service.get("type", "service")
-        
+
         # 1. Bestäm knapptext: antingen specifik button_text eller default per typ
         if service.get("button_text"):
             btn_text = html.escape(service["button_text"])
@@ -713,7 +714,7 @@ def _archive_html(services: list[dict], t: dict, lang: str = "sv", page=None) ->
     if page and hasattr(page, "file") and getattr(page.file, "dest_uri", None):
         dest_dir = os.path.dirname(page.file.dest_uri.replace(os.sep, "/"))
         depth = len([p for p in dest_dir.split("/") if p])
-    
+
     # Fallback om dest_uri saknas
     if depth == 0:
         depth = 2 if lang == "sv" else 1
@@ -798,11 +799,11 @@ def _type_tabs_html(services: list[dict], lang: str) -> str:
         # Visa fliken om det är "all" eller om det finns kort av den typen
         if t != "all" and counts.get(t, 0) == 0:
             continue
-            
+
         active = " is-active" if t == "all" else ""
         label = labels.get(t, t.title())
         count = counts.get(t, 0)
-        
+
         buttons.append(
             f'<button type="button" class="svc-type-tab svc-type-tab--{t}{active}" data-filter-type="{t}">'
             f'<span class="svc-type-tab__label">{label}</span>'
@@ -851,7 +852,7 @@ def _generate_rss_xml(services: list[dict], site_url: str, lang: str) -> str:
     for s in sorted_services:
         item_id = s.get("id", "")
         item_link = f"{catalog_url}?service={item_id}"
-        
+
         # Markera eventuell cross-language fallback i titeln
         item_title = str(s.get("name") or item_id)
         if s.get("is_fallback"):
@@ -871,11 +872,11 @@ def _generate_rss_xml(services: list[dict], site_url: str, lang: str) -> str:
 
         # Kategorier: provider, typ samt eventuella tagg-labels (aldrig dict-objekt eller 'Missing data')
         categories: list[str] = []
-        
+
         prov = s.get("provider")
         if prov and prov != MISSING and prov not in categories:
             categories.append(str(prov))
-            
+
         stype = s.get("type")
         if stype and stype != MISSING and stype not in categories:
             categories.append(str(stype))

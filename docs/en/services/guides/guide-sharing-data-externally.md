@@ -1,7 +1,7 @@
 ---
 name: Sharing Data with External Partners
 icon: material/book-open-page-variant-outline
-provider: KTH Library
+provider: KTH
 type: guide
 group: RDM
 summary: A practical guide on how to securely collaborate and share research data with partners outside KTH.
