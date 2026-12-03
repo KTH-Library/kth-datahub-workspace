@@ -3,9 +3,10 @@ name: EOSC EU Node lagring
 icon: material/cloud-lock
 provider: EOSC
 group: Cloud services and compute
-type: Storage
+type: service
 data: Research data
 location: EU
+tags: [ storage ]
 summary: >
    Lagring och beräkning i European Open Science Cloud, inklusive
    Jupyter notebooks i anslutning till data.

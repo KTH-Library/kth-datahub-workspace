@@ -3,9 +3,10 @@ name: SUNET Drive
 icon: material/cloud-lock
 provider: SUNET
 group: Groupware
-type: Storage
+type: service
 data: Work material
 location: National
+tags: [ storage ]
 summary: >
   Digital samarbetsplattform baserad på Nextcloud (öppen källkod) driftad
   av SUNET (en del av Vetenskapsrådet).

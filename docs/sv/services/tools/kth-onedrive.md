@@ -3,9 +3,10 @@ name: KTH OneDrive
 icon: material/microsoft-onedrive
 provider: KTH
 group: RDM
-type: Storage
+type: service
 data: Work material
 location: EU
+tags: [ storage ]
 summary: >
   Personlig och delad molnlagring som ingår i KTH:s Microsoft 365-avtal,
   lämplig för löpande arbetsmaterial.

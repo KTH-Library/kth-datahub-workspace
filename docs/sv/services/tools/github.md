@@ -3,9 +3,10 @@ name: GitHub
 icon: material/github
 provider: Microsoft
 group: RDM
-type: Versioning
+type: service
 data: Code
 location: Global
+tags: [ version control ]
 summary: >
   Proprietär plattform för delning, lagring och hantering av kod,
   med tillhörande funktioner för samarbeten kring projekt.

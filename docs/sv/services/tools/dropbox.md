@@ -3,9 +3,10 @@ name: Dropbox
 icon: material/dropbox
 provider: Dropbox Inc.
 group: RDM
-type: Storage
+type: service
 data: Work material
 location: Global
+tags: [ storage ]
 summary: >
    Kommersiell fildelning som är vanlig i externa samarbeten men saknar centralt
    KTH-avtal.
