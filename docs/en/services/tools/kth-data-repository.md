@@ -6,7 +6,7 @@ group: RDM
 type: service
 data: Research data
 tags: [ FAIR, archive ]
-location: Sweden
+location: National
 summary: >
    KTH's official institutional archive for research data, software, and related outputs.
    Supports sharing of restricted datasets, i.e., records with public metadata but

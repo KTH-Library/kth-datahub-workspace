@@ -9,7 +9,7 @@ type: service
 data: Work material
 tags:
   - FAIR
-location: Sweden
+location: National
 summary: >
   DMPonline is a user-friendly, web-based tool designed to empower researchers in
   developing data management and sharing plans. It provides funder templates

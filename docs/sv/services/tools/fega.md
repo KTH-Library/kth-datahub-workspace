@@ -8,7 +8,7 @@ group: RDM
 type: service
 data: Research data
 tags: [ FAIR, archive ]
-location: Sweden
+location: National
 summary: >
    Den svenska noden av den federerade europeiska infrastrukturen
    European Genome-Phenome Archive (EGA).
