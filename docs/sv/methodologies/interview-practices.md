@@ -121,10 +121,10 @@ DOI i artikelns "Data availability statement" när resultaten publiceras.
   Alternativt kan du lägga till samtyckesformulär till posten. Rekommenderad praxis
   är att länka till den publicerade posten och till posten med mediefilerna,
   förutsatt att medieposten inte omfattas av strikt sekretess. Om mediefilerna innehåller
-  material som omfattas av strikt sekretess, kontakta <security@kth.se> för råd om
+  material som omfattas av strikt sekretess, kontakta <researchdata@kth.se> för råd om
   säkra arkiveringslösningar.
 + **Förvara kodnyckeln säkert i ett separat utrymme** - Om du inte har tillgång
-  till en säker digital förvaringsplats på din institution, kontakta <security@kth.se>
+  till en säker digital förvaringsplats på din institution, kontakta <researchdata@kth.se>
   för råd.
 
 

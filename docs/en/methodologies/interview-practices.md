@@ -117,10 +117,10 @@ in journals when the results are published.
   Optionally, you may add consent forms to the record.
   Recommended practice is to link to the published record and the record with the
   media files, provided that the media file record is not subject to strict secrecy.
-  If the media files contain material subject to strict secrecy, contact <security@kth.se>
+  If the media files contain material subject to strict secrecy, contact <researchdata@kth.se>
   for advice on alternative secure archival storage.
 + **Keep the code key securely in a separate storage** - If you do not have such a
-  secure storage place at your department, contact <security@kth.se> for advice.
+  secure storage place at your department, contact <researchdata@kth.se> for advice.
 
 
 ## General risks related to personal integrity of individuals participating in a digitally performed interview study
